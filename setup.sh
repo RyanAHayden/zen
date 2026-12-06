@@ -11,8 +11,8 @@ if [ "$(uname)" = Darwin ]; then
 	ROOTS=("$PROFILES")
 	running() { pgrep -f "Zen.app/Contents/MacOS/zen" >/dev/null; }
 else
-	command -v zen-browser >/dev/null || yay -S --needed zen-browser-bin
-	command -v jq >/dev/null && command -v sqlite3 >/dev/null || sudo pacman -S --needed jq sqlite
+	command -v zen-browser >/dev/null || yay -S --needed --noconfirm zen-browser-bin
+	command -v jq >/dev/null && command -v sqlite3 >/dev/null || sudo pacman -S --needed --noconfirm jq sqlite
 	PROFILES="$HOME/.config/zen"
 	[ -f "$PROFILES/profiles.ini" ] || PROFILES="$HOME/.zen"
 	# Zen has used both (1.24.2 went back to ~/.zen with a new profile), so set up every profile in either
