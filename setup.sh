@@ -72,6 +72,12 @@ sed -n 's/^Path=//p' "$root/profiles.ini" | while read -r p; do
 	jq -s '.[0] * .[1]' "$keys" "$REPO/customKeys.json" >"$keys.tmp" && mv "$keys.tmp" "$keys"
 	if ! running; then
 		cp "$REPO/zen-themes.json" "$dir/zen-themes.json"
+		# links from other apps open in the last-used space, not a "Little Zen" window (Zen 1.25's default). Space
+		# Routing keeps this in a mozlz4 file, not a pref: magic, size 56, then one literal-only LZ4 block of the JSON
+		# ponytail: only written when missing, so routes made in settings survive; toggle Settings > Links if one exists
+		routes="$dir/zen-space-routing.jsonlz4"
+		[ -f "$routes" ] || printf '\x6d\x6f\x7a\x4c\x7a\x34\x30\x00\x38\x00\x00\x00\xf0\x29%s' \
+			'{"routes":[],"defaultRouteExternal":"most-recent-space"}' >"$routes"
 		# Library button -> Downloads button (zen.library.enabled=false only changes the default for new profiles)
 		if [ -f "$dir/prefs.js" ]; then
 			sed -i.bak 's/\\"zen-library-button\\"/\\"downloads-button\\"/' "$dir/prefs.js" && rm "$dir/prefs.js.bak"

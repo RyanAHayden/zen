@@ -22,8 +22,12 @@ user_pref("zen.splitView.enable-tab-click-split", false);
 user_pref("zen.splitView.min-resize-width", 0);
 user_pref("zen.splitView.rearrange-hover-size", 0);
 user_pref("zen.tabs.close-on-back-with-no-history", false);
-// no mini window: links never open in Firefox's small borderless popup window
+// no mini window: links never open in Firefox's small borderless popup window ("Little Zen" for links from other
+// apps is Zen's own, turned off by setup.sh in zen-space-routing.jsonlz4)
 user_pref("browser.mini-window.enabled", false);
+// fullscreen keeps the sidebar: Firefox's autohide slides the toolbox up off-screen, but in Zen the toolbox is the
+// vertical sidebar, so its column stays behind as a blank strip. Video fullscreen still hides everything
+user_pref("browser.fullscreen.autohide", false);
 // "No Top Sites" mod: hide all suggestions when opening the URL bar
 user_pref("mod.ivaon.urlbar.hide_results", "0");
 
