@@ -22,6 +22,8 @@ user_pref("zen.splitView.enable-tab-click-split", false);
 user_pref("zen.splitView.min-resize-width", 0);
 user_pref("zen.splitView.rearrange-hover-size", 0);
 user_pref("zen.tabs.close-on-back-with-no-history", false);
+// no mini window: links never open in Firefox's small borderless popup window
+user_pref("browser.mini-window.enabled", false);
 // "No Top Sites" mod: hide all suggestions when opening the URL bar
 user_pref("mod.ivaon.urlbar.hide_results", "0");
 
