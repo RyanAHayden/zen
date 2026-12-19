@@ -33,11 +33,13 @@ if [ "$(uname)" = Darwin ]; then
 			plutil -convert xml1 -o - - | sed -n '/^<dict>/,/^<\/dict>/p')"
 	done
 else
-	# package updates reset this file; installed extensions stay, re-run to restore the rest
-	file=/opt/zen-browser-bin/distribution/policies.json
-	jq --argjson p "$policies" '.policies += $p' "$file" >/tmp/zen-policies.json
-	sudo install -m644 /tmp/zen-policies.json "$file"
-	rm /tmp/zen-policies.json
+	# in /etc, not the package's distribution/policies.json, which every Zen update overwrites (search engines gone, back
+	# to Google). Zen reads only the /etc one when it exists, so the package's own policies are merged in
+	file=/etc/zen/policies/policies.json
+	tmp=$(mktemp)
+	jq --argjson p "$policies" '.policies += $p' /opt/zen-browser-bin/distribution/policies.json >"$tmp"
+	sudo install -Dm644 "$tmp" "$file"
+	rm "$tmp"
 fi
 
 echo "==> zen: profiles"
