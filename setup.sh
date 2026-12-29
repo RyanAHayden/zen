@@ -59,7 +59,7 @@ if [ ! -f "$PROFILES/profiles.ini" ]; then
 		exit 0
 	fi
 fi
-running && echo "  Zen is running: skipping the mods list, Library button, Vimium and Dark Reader settings (quit Zen and re-run for those)"
+running && echo "  Zen is running: skipping the mods list, Little Zen off for external links, Library button, Vimium and Dark Reader settings (quit Zen and re-run for those)"
 for root in "${ROOTS[@]}"; do
 [ -f "$root/profiles.ini" ] || continue
 sed -n 's/^Path=//p' "$root/profiles.ini" | while read -r p; do
